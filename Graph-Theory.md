@@ -34,7 +34,7 @@ public:
     int numIslands(vector<vector<char>>& grid) {
         
         if (grid.empty()) return 0;
-        int n = grid.size(), grid[0].size();
+        int n = grid.size(), m = grid[0].size();
         int cc = 0;
         vector<vector<bool>> vis(n,vector<bool>(m,0));
         
