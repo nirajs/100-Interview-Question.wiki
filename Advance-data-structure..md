@@ -52,7 +52,6 @@ public:
         return sum(j) - sum(i);
     }
     
-    
     vector<int> countSmaller(vector<int>& nums) {
         
         // sometimes we need to do cordinate compression
@@ -70,15 +69,14 @@ public:
         
     }
     
-        void normalize(vector<int>& nums) {
-        if (nums.size() == 0) return;
-        int minn = *min_element(nums.begin(), nums.end());
-        if (minn> 0) return;
-        minn = -1*minn; minn++;
-        for (int& ele: nums) {
-            ele = ele + minn;
-            cout << ele << endl;
-        }
+    // cordinate compression
+    void normalize(vector<int>& nums) {
+      if (nums.size() == 0) return;
+      int minn = *min_element(nums.begin(), nums.end());
+      if (minn> 0) return;
+      minn = -1*minn; minn++;
+      for (int& ele: nums) 
+          ele = ele + minn;
     }
 };
 ```
