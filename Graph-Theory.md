@@ -156,8 +156,8 @@ Observation:
 
 <details> 
   <summary>  BFS solution with dequeue  </summary> 
-```
-c++
+
+```cpp
 struct Node {
     pair<int,int> player,box;
     int dist;
