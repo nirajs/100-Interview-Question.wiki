@@ -146,7 +146,8 @@ https://leetcode.com/problems/minimum-moves-to-move-a-box-to-their-target-locati
 
 Intuition:  
 1. We need to Model given problem into graph.
-2. Node is (Px, Py, Bx, By) with edge weight 0 if only played moved and edge weight 1 if stone moved.
+2. Node is (Px, Py, Bx, By) with edge weight 0 if only player moved and edge weight 1 if stone moved.
+3. Good candidate to think about 0 - 1 BFS
 
 Observation:  
 1. We use dequeue instead of queue. push_front 0 weight edges push_back 1 weight edges.
