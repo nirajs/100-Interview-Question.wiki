@@ -138,3 +138,90 @@ public:
 };
 ```
 </details>
+
+[**1263. minimum-moves-to-move-a-box-to-their-target-location**](https://leetcode.com/problems/minimum-moves-to-move-a-box-to-their-target-location/)    
+0 - 1 BFS, State Model   
+https://leetcode.com/problems/minimum-moves-to-move-a-box-to-their-target-location/
+
+
+Intuition:  
+1. We need to Model given problem into graph.
+2. Node is (Px, Py, Bx, By) with edge weight 0 if only played moved and edge weight 1 if stone moved.
+
+Observation:  
+1. We use dequeue instead of queue. push_front 0 weight edges push_back 1 weight edges.
+2. we use string value of 4 tuple coordinates for hasing.
+3. Advance: we can reduced state by just storing Bx, By * 4  // 4 position of person.
+
+<details> 
+  <summary>  BFS solution with dequeue  </summary> 
+```
+c++
+struct Node {
+    pair<int,int> player,box;
+    int dist;
+    Node(pair<int,int> p, pair<int,int> b, int d): player(p), box(b), dist(d) {}
+};
+
+
+class Solution {
+set<string> vis;
+string hash(pair<int,int> player, pair<int,int> box) {
+    string key = to_string(player.first) + ":" + to_string(player.second) + ":" +
+        to_string(box.first) + ":" + to_string(box.second);
+    //vis.insert(key);
+    return key;
+}
+    
+public:
+    int minPushBox(vector<vector<char>>& grid) {
+        int m = grid.size(), n = grid[0].size();
+        pair<int,int> player, box, target;
+        for (int i=0; i<m; i++) {
+            for(int j=0; j<n; j++) {
+                if (grid[i][j] == 'S') player = {i,j};
+                if (grid[i][j] == 'B') box = {i,j};
+                if (grid[i][j] == 'T') target = {i,j};
+            }
+        }
+
+        deque<Node> que;
+        que.push_back(Node(player,box,0));
+        vis.insert(hash(player,box));
+        vector<pair<int,int>> dir = {{1,0}, {-1,0}, {0,1} , {0,-1}};
+        
+        while (!que.empty()) {
+            auto curNode = que.front(); que.pop_front();
+            if (curNode.box.first == target.first && curNode.box.second == target.second) {
+                return curNode.dist;
+            }
+            
+            for (int i=0; i<4; i++) {
+                int boxX = curNode.box.first , boxY = curNode.box.second;
+                int dist = curNode.dist;
+                int px = curNode.player.first + dir[i].first;
+                int py = curNode.player.second + dir[i].second;
+                if (px < 0 || py < 0 || px >= m || py >=n || grid[px][py] == '#') continue;
+                if (px == curNode.box.first && py == curNode.box.second) {
+                   boxX +=  dir[i].first;
+                   boxY += dir[i].second;
+                   dist++;
+                } // else nothing
+                string key = hash({px, py}, {boxX, boxY});
+                if (boxX < 0 || boxY < 0 || boxX >= m || boxY >= n || grid[boxX][boxY] == '#' || vis.find(key) != vis.end())
+                    continue;
+
+                vis.insert(key);
+                if (dist == curNode.dist) 
+                    que.push_front(Node({px,py}, {boxX, boxY}, dist));  
+                else 
+                    que.push_back(Node({px,py}, {boxX, boxY}, dist));     
+            }
+        }
+        
+        return -1;
+    }
+};
+
+```
+</details>
