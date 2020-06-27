@@ -151,7 +151,7 @@ Intuition:
 
 Observation:  
 1. We use dequeue instead of queue. push_front 0 weight edges push_back 1 weight edges.
-2. we use string value of 4 tuple coordinates for hasing.
+2. we use string value of 4 tuple coordinates for hashing.
 3. Advance: we can reduced state by just storing Bx, By * 4  // 4 position of person.
 
 <details> 
