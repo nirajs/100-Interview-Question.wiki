@@ -1,6 +1,6 @@
 Welcome to Binary Search
 
-[**378. Number of Islands:**](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/)  
+[**378. Kth Smallest Element in a Sorted Matrix:**](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/)  
 
 Intuition:  
 1. Here we can search on Range and reduce of range with some observation.
