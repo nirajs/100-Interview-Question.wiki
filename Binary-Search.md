@@ -49,11 +49,10 @@ public:
         
         while ( lo <= hi) {
             int mid = (lo + (hi -lo)/2);
-            
+    
             // find smaller element of mid
-            //cout << smallerCount << endl;
             smallerCount = countSmall(matrix, mid);
-            cout << mid << " " << smallerCount << endl;
+
             // even count == k go left to as mid might not be kth smallest
             // think it as finding lower_bound
             if (smallerCount < k) {
