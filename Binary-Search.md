@@ -75,6 +75,11 @@ public:
   <summary>  Priority Queue Solution  </summary> 
 
 ```cpp
+    /* 
+    Think it as of merging k sorted list and finding kth smallest
+    Either insert all first element of all row and repeat
+    Either insert all first element of all col and repeat
+    */
 int kthSmallest(vector<vector<int>>& matrix, int k) {
         
         multiset<pair<int,pair<int,int>>> mt;
