@@ -16,7 +16,7 @@ Binary Search Template
 1.) Always have low <= high
 2.) Never return low or high
 3.) always update your potential answer  ( eg. lower_bound, upper_bound or last matching element etc)
-4.) Be careful when selecting in your intial range (low, high)
+4.) Be careful when selecting in your initial range (low, high)
 5.) Think carefully about how to reduce search space. and update answer properly. 
 
 <details> 
@@ -45,7 +45,7 @@ public:
     
         int m = matrix.size(), n = matrix[0].size();
         int lo = matrix[0][0], hi = matrix[m-1][n-1];
-        int ans = 0, smallerCount = 0;
+        int ans = lo, smallerCount = 0; // Default answer is low
         
         while ( lo <= hi) {
             int mid = (lo + (hi -lo)/2);
@@ -54,16 +54,17 @@ public:
             //cout << smallerCount << endl;
             smallerCount = countSmall(matrix, mid);
             cout << mid << " " << smallerCount << endl;
-            // even count == k go left further as mid might not be kth smallest
+            // even count == k go left to as mid might not be kth smallest
             // think it as finding lower_bound
             if (smallerCount < k) {
                 lo = mid + 1;
                 ans = lo;
+
             } else {
                 hi = mid - 1;
             }
         }
-        return lo;  
+        return ans;  
     }
 };
 ```
