@@ -70,3 +70,22 @@ public:
 ```
 
 </details>
+
+<details> 
+  <summary>  Priority Queue Solution  </summary> 
+
+```cpp
+int kthSmallest(vector<vector<int>>& matrix, int k) {
+        
+        multiset<pair<int,pair<int,int>>> mt;
+        int n = matrix.size();
+        for (int i=0; i<n; i++) mt.insert({matrix[i][0],{i,0}});
+        for (int i=0; i<k-1; i++) {
+            auto it = *mt.begin(); mt.erase(mt.begin());
+            int x = it.second.first;
+            int y = it.second.second;
+            if (y + 1 < n) mt.insert({matrix[x][y+1], {x,y+1}});
+        }
+        return mt.begin()->first;
+    }
+</details>
