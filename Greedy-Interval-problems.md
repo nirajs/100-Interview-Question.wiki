@@ -64,3 +64,43 @@ public:
 };
 ```
 </details>
+
+
+[**1109. Corporate Booking**](https://leetcode.com/problems/corporate-flight-bookings/)  
+
+Intitution
+1. Similar to number of person in a room given checkin / checkout time.
+2. We might need to sort if intervals are too large not sure here we rely on counting sort.
+
+Observation
+1. not necessarily need sort as we are using indexes.
+2. Presum on value;
+
+<details>
+<summary> +k -k On Interval </summary>
+
+```cpp
+class Solution {
+public:
+    vector<int> corpFlightBookings(vector<vector<int>>& bookings, int n) {
+        vector<int> slot(n+2,0);
+        vector<int> ans(n);
+        for (const auto&[start]: bookings) {
+            int start = bookings[i][0];
+            int end = bookings[i][1];
+            int k = bookings[i][2];
+            slot[start] += k;
+            slot[end + 1] -= k;
+        }
+
+        int presum = 0;
+        for (int i=1; i<=n; i++) {
+            presum += slot[i];
+            ans[i-1] = presum;
+        }
+        
+        return ans;     
+    }
+};
+```
+</details>
