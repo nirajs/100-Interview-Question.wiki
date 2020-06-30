@@ -11,7 +11,7 @@ Observation
 2. Can be calculated with both forward and backward traversal of array.
 
 <details>
-<summary> +k -k On Interval </summary>
+<summary> Dynamic Programming </summary>
 
 ```cpp
 int longestArithSeqLength(vector<int>& A) {
