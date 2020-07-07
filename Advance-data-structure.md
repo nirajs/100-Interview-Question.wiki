@@ -1,4 +1,4 @@
-Welcome to Graph Theory :)
+Welcome to Advance Data Theory :)
 
 [**315. Count of Smaller Numbers After Self:**](https://leetcode.com/problems/count-of-smaller-numbers-after-self/submissions/)   
 Inversion Count, BIT Tree
@@ -81,3 +81,75 @@ public:
 };
 ```
 </details> 
+
+
+[**862. Shortest Subarray with Sum at Least K**](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/)   
+MonoQueue
+https://www.youtube.com/watch?v=_JDpJXzTGbs&t=287s
+
+Intuition:  
+1. Sliding window will not work [ 5 -2 5 ] k = 4 for -ve
+2. Think about monotonic queue   
+
+Observation:  
+1. for each j find i where A[j] - A[i] >= k and i is greatest.
+2. Think a smart way to avoid redundant i
+3. Add sentinal element for prefix sum at index 0 = 0
+
+
+
+<details> 
+  <summary>  Monotonic queue solution  </summary> 
+
+```cpp
+class monoQ {
+    deque<pair<int,int>>  q; // ele , index
+    
+    public:
+    void insert(pair<int,int> p) {
+        while (!q.empty() && p.first <= q.back().first) q.pop_back();
+        q.push_back(p);
+    }
+    
+    pair<int,int> get() {
+        auto p = q.front();
+        return p;
+    }
+    
+    void pop() {
+         q.pop_front();
+    }
+    
+    bool empty() {
+        return q.empty();
+    }
+};
+
+
+class Solution {
+public:
+     int shortestSubarray(vector<int> A, int k) {
+         
+         monoQ q;
+         vector<int> B(A.size() + 1, 0);
+         for (int i=1; i<=A.size(); i++) {
+            B[i] = B[i-1] + A[i-1];
+         }
+         
+         int res = B.size();
+         for (int i=0; i<B.size(); i++) {
+             while (!q.empty() && B[i] - q.get().first >= k) {
+                 res = min (res, i - q.get().second);
+                 q.pop();
+             } 
+             q.insert({B[i],i});
+         }
+         
+         return res == B.size() ? -1 : res;
+    }
+};
+```
+
+</details>
+
+
