@@ -5,7 +5,7 @@ Update tree, post order traversal
 
 Intuition
 1. Post Order Traversal make most sense
-2. Ask a Question if I am at node should I be deleting this one.
+2. Ask a Question if I am at node coming from bottom up manner when should I be deleting this one.
 
 Observation
 1. Always remember because we want to modify the tree we have to **return TreeNode** something so that we can adjust left and right pointer of nodes.
