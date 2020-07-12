@@ -50,4 +50,55 @@ public:
     }
 };
 ```
-</Summary>
+</details>
+
+[**1514. Path with Maximum Probability**](https://leetcode.com/problems/path-with-maximum-probability/)   
+Dijkstra, set
+
+Intuition:  
+1. This problem is same as find shorter distance path.  
+2. Implement standard Dijkstra Algorithm  
+
+Observation:  
+1. Here path is maximum it will work because of greedy nature of Dijkstra algo
+2. Observe we need priority queue with decreasing order 
+3. Separate our child and len for code clarity.  
+
+<details> 
+  <summary>  DijKstra Solution  </summary>    
+
+```C++
+class Solution {
+public:
+    double maxProbability(int n, vector<vector<int>>& edges, vector<double>& succProb, int start, int end) {
+        vector<vector<pair<int,double>>> adj(n);
+        for (int i=0; i<edges.size(); i++) {
+            adj[edges[i][0]].push_back({edges[i][1], succProb[i]});
+            adj[edges[i][1]].push_back({edges[i][0], succProb[i]});
+        }
+        
+        // this is important here we need largest value first
+        set<pair<double,int>, greater<pair<double,int>>> que;
+        vector<double> dis(n,0);
+        dis[start] = 1;
+        que.insert({dis[start], start});
+            
+        while (!que.empty()) {
+            int node = que.begin()->second; que.erase(que.begin());
+            if (node == end) return dis[node];
+            for (auto v: adj[node]) {
+                int child = v.first;
+                double len = v.second;
+                if (dis[child] < len*dis[node]) {
+                    que.erase({dis[child], child});
+                    dis[child] = len*dis[node];
+                    que.insert({dis[child], child});
+                }
+            }
+        }
+        
+        return dis[end];   
+    }
+};
+```
+</details>
