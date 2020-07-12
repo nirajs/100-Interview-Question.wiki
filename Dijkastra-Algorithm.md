@@ -1,5 +1,5 @@
-[**315. Count of Smaller Numbers After Self:**](https://leetcode.com/problems/count-of-smaller-numbers-after-self/submissions/)   
-Inversion Count, BIT Tree
+[**743. Network Delay Time**](https://leetcode.com/problems/network-delay-time/)   
+Dijkstra, set
 
 Link to DijKastra Algo   
 http://e-maxx.ru/algo/dijkstra_sparse
