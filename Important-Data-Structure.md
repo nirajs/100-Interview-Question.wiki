@@ -1,5 +1,9 @@
 
 Fenwick / BIT Tree Implementation
+
+Applications
+1.) Inversions
+2.) Find kth smallest number with in logn time.
 ```C++
 class Ftree {
     vector<int> tree;
