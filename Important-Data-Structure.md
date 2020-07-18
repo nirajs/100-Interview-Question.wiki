@@ -1,0 +1,42 @@
+
+Fenwick / BIT Tree Implementation
+```C++
+class Ftree {
+    
+    vector<int> tree;
+    
+    public:
+    
+    Ftree(int n) {
+        tree.resize(n);
+    }
+    
+    void update(int index, int val)  {
+        while (index < tree.size()) {
+            tree[index] += val;
+            index += index & - index;
+        }
+    }
+    
+    int preFixSum(int index) {
+        
+        int result = 0;
+        while (index > 0) {
+            result += tree[index];
+            index -= index & -index;
+        }
+        return result;
+    }
+    
+};
+
+
+int main() {
+    Ftree tree(10);
+    tree.update(2,1);
+    tree.update(3,1);
+    tree.update(5,1);
+    
+    cout << tree.preFixSum(2) << endl;
+}
+```
