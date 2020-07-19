@@ -8,11 +8,12 @@ Intuition:
 1. As similarity is transitive we can use DSU to group similar words.    
 2. for each word we have representation leader of word for all similar word.  
 
+Observation:     
+1.) Note here we have used string as node in DSU with help of unordered map  
+
 <details> 
   <summary>  Disjoint Set Union  </summary>   
 
-Observation:   
-1.) Note here we have used string as node in DSU with help of unordered map
 ```C++
 
 class DSU {
