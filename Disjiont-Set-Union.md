@@ -11,7 +11,7 @@ Intuition:
 <details> 
   <summary>  Disjoint Set Union  </summary>   
 
-Observation:
+Observation:   
 1.) Note here we have used string as node in DSU with help of unordered map
 ```C++
 
@@ -62,4 +62,4 @@ public:
 };
 ```
 
-<details>   
+</details>   
