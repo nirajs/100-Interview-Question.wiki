@@ -1,4 +1,4 @@
-[** 958. Check Completeness of a Binary Tree**] (https://leetcode.com/problems/check-completeness-of-a-binary-tree/)
+[**958. Check Completeness of a Binary Tree**] (https://leetcode.com/problems/check-completeness-of-a-binary-tree/)
 
 Observation
 1. check llh lrh rlh rrh and work with example
