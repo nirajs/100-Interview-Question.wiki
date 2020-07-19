@@ -2,7 +2,7 @@
 Welcome to Advance Data Theory :)
 
 [**399. Evaluate Division**](https://leetcode.com/problems/evaluate-division/)     
-Disjoint set union.
+Disjoint set union, Floyd Warshall , dfs/bfs
 
 Intuition:    
 1. a/b * b/c * c/d  => a/d 
