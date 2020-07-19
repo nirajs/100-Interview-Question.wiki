@@ -14,28 +14,24 @@ Observation
 <summary> Dynamic Programming </summary>
 
 ```cpp
-int longestArithSeqLength(vector<int>& A) {
-        
-        int n = A.size();
-        if (n <= 2) return n;
-        
-        // DP[i][diff] = ending at index i with diff what is the max length of AP
+class Solution {
+public:
+    int longestArithSeqLength(vector<int>& arr) {
+        int n = arr.size();
         vector<unordered_map<int,int>> dp(n);
-        int ans = 2;
-        for(int i=0; i<n; i++) {
-            for(int j=i+1; j<n; j++) {
-                
-                int diff = A[j] - A[i];
-                if (dp[i].count(diff) > 0) {
-                    dp[j][diff] = dp[i][diff] + 1;
-                } else 
-                    dp[j][diff] = 2;
-                ans = max (ans, dp[j][diff]);  
+        
+        int res = 0;
+        for (int i=0; i<n; i++) {
+            for (int j=i-1; j>=0; j--) {
+                int diff = arr[i] - arr[j];
+                dp[i][diff] = max (dp[i][diff], dp[j][diff] + 1);
+                res = max (res , dp[i][diff]);
             }
         }
-        return ans; 
+        return res + 1; 
     }
 };
+
 ```
 </details>
 
