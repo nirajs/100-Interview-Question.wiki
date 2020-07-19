@@ -29,7 +29,13 @@ public:
             adj[p[0]][p[0]] = adj[p[1]][p[1]] = 1.0;
         }
         
-        for (auto &k: adj)
+        /*
+        for (int k=0; k<n; k++)
+        for (int i=0; i<n; i++)
+        for (int j=0l j<n; j++)
+        adj[i][j] = min (adj[i][j], adj[i][k] + adj[k][j]);
+        */
+        for (auto &k: adj) // this will run number of nodes times
             for (auto &i: adj[k.first])
                 for (auto &j: adj[k.first])
                     adj[i.first][j.first] = adj[i.first][k.first] * adj[k.first][j.first]; 
