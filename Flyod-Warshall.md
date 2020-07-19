@@ -6,7 +6,7 @@ Disjoint set union, Floyd Warshall , dfs/bfs
 
 Intuition:    
 1. a/b * b/c * c/d  => a/d 
-2. Good Idea to apply Floyd here. 
+2. Good Idea to apply Floyd here or Disjoint set union.
 
 Observation:     
 1.) for using adj matrix we have used  two dimensional unordered_map to handle string as nodes. 
