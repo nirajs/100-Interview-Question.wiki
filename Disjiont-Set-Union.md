@@ -9,7 +9,7 @@ Intuition:
 2. for each word we have representation leader of word for all similar word.  
 
 <details> 
-  <summary>  BIT Tree Solution  </summary>   
+  <summary>  Disjoint Set Union  </summary>   
 
 Observation:
 1.) Note here we have used string as node in DSU with help of unordered map
