@@ -109,9 +109,10 @@ Binary Search Template
 3.) always update your potential answer as res ( eg. lower_bound, upper_bound or last matching element etc)
 4.) Be careful when selecting in your initial range (low, high)
 5.) Think carefully about how to reduce search space. and update answer properly. 
+6.) Initialize the result with some invalid so if nothing found return invalid like here -1;
 
 <details> 
-  <summary>  Binary Search on Range  </summary> 
+  <summary>  Binary Search of lower bound and upper bound  </summary> 
 
 ```cpp
 class Solution {
