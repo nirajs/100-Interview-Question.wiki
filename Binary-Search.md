@@ -94,3 +94,70 @@ int kthSmallest(vector<vector<int>>& matrix, int k) {
     }
 ```
 </details>
+
+
+
+[**34. Find First and Last Position of Element in Sorted Array**](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/)  
+
+Intuition:  
+1. Here we can search on Range and reduce of range with some observation.
+2. Given a value x we can find number of element which is smaller or equal than x (# <= x). 
+
+Binary Search Template
+1.) Always have low <= high
+2.) Never return low or high
+3.) always update your potential answer as res ( eg. lower_bound, upper_bound or last matching element etc)
+4.) Be careful when selecting in your initial range (low, high)
+5.) Think carefully about how to reduce search space. and update answer properly. 
+
+<details> 
+  <summary>  Binary Search on Range  </summary> 
+
+```cpp
+class Solution {
+public:
+    
+    // here lowerboudn is first occurence
+    int getLowerBound(vector<int>& nums, int target) {
+        int lo = 0, hi = nums.size()-1;
+        int res = -1;
+        while (lo <= hi) {
+            int mid = (lo + (hi - lo)/2 );
+            
+            if (target > nums[mid]) {
+                lo = mid + 1;
+            } else {
+                hi = mid - 1;
+                if (target == nums[mid])
+                    res = mid;
+            } 
+        }
+        return res; 
+    }
+    
+    // here upper bound is last occurrence 
+    int getUpperBound(vector<int>& nums, int target) {
+        int lo = 0, hi = nums.size()-1;
+        int res = -1;
+        while (lo <= hi) {
+            int mid = (lo + (hi - lo)/2 );
+            
+            if (target >= nums[mid]) {
+                lo = mid + 1;
+                if (target == nums[mid])
+                res = mid;
+            } else if ( target < nums[mid]) {
+                hi = mid - 1;
+            } 
+        }
+        return res; 
+    }
+    
+    
+    vector<int> searchRange(vector<int>& nums, int target) {
+        return {getLowerBound(nums, target), getUpperBound(nums, target) }; 
+    }
+};
+```
+
+</details>
