@@ -3,7 +3,7 @@
 
 Cycle detection in directed graph.
 
-Intuition.
+Intuition.    
 1.) Do a dfs if we land on some active path we got a cycle.   
 2.) Of if there is a back edge we have a cycle.   
 3.) Do a topological ordering if ordering not found there would be a cycle.
