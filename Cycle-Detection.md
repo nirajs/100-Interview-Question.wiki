@@ -71,6 +71,7 @@ public:
             }  
         }
         
+        // Total Nodes to process if total == 0  we got one topological ordering.
         int total = n;
         while (!que.empty()) {
             int sz = que.size();
