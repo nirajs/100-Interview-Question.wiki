@@ -1,4 +1,4 @@
-Welcome to Advance Data Theory :)
+Welcome to Advance Data Theory :)  [![Generic badge](https://img.shields.io/badge/<Count>-<2>-<COLOR>.svg)](https://shields.io/)
 
 [**315. Count of Smaller Numbers After Self:**](https://leetcode.com/problems/count-of-smaller-numbers-after-self/submissions/)   
 Inversion Count, BIT Tree
