@@ -162,3 +162,46 @@ public:
 ```
 
 </details>
+
+[**1060. Missing Element in Sorted Array**](https://leetcode.com/problems/missing-element-in-sorted-array/)  
+
+Intuition:    
+1. Given a Index I can know how many elements are missing towards my left.  
+2. if more number or equal to K number are missing I will search in left subarray.  
+3. if less number than K number are missing in my left I will go right.  
+
+Observation:    
+1. missing >= k go left
+2. Think why high at end is left side of missing number HINT use copy pen to see.
+3. Question is easy if we run one good example  and write the code.
+
+
+<details>
+<summary> Binary Search Solution </summary>
+
+```C++
+class Solution {
+public:
+    int missingElement(vector<int>& A, int k) {
+        int lo = 0 , hi = A.size() - 1;
+        
+        while (lo <= hi) {
+            int mid = (hi - (hi-lo)/2);
+            int missingLeft = (A[mid] - A[0] + 1) - (mid + 1); // this many number are missing towards my left;
+            if (missingLeft >= k) {
+                hi = mid - 1;
+            } else {
+                lo = mid  +1;
+            }
+        }
+        
+        // think and run case in copy pen to see why hi will be like leftside 
+        int index = hi; // left now missing element is towards my right;
+        int missingLeft = (A[index] - A[0] + 1) - (index + 1);
+        return A[index] + k - missingLeft;
+        
+    }
+};
+```
+
+</details> 
