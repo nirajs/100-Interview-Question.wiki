@@ -1,5 +1,5 @@
 Welcome to Priroity queue Questions  
-[**692. Top K Frequent Words**](https://leetcode.com/problems/top-k-frequent-words/)
+[**692. Top K Frequent Words**](https://leetcode.com/problems/top-k-frequent-words/)   
 
 Intuition
 1.) One we have frequency map we have two option to go with min heap or max heap.  
