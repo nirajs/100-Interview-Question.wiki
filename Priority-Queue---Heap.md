@@ -6,7 +6,7 @@ Intuition
 2.) in min heap we can always reject the smallest one which will not part of top K at end  
 3.) Min heap has better time complexity of nlog(k) vs nlog(n) for max heap.  
 
-Observation.
+Observation.  
 1.) as comparative is not very straight forward we need to compare on frequency and ordering of string so we make our our customer comperator.  
 2.) while creating comparator assume which element you want at top return true.  
 3.) At the end its has top K element but in reverse order.  
