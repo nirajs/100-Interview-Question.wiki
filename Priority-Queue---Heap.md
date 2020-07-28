@@ -1,4 +1,4 @@
-Welcome to Priroity queue Questions
+Welcome to Priroity queue Questions  
 [**692. Top K Frequent Words**](https://leetcode.com/problems/top-k-frequent-words/)
 
 Intuition
