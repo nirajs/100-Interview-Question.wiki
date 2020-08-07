@@ -110,46 +110,30 @@ public:
 
 class Solution {
 public:
-    
-    unordered_map<Node* , vector<Node*>> adj;
-    void tree2graph(Node* root) {
-        if (!root) return ;
-        for (auto child: root->children) {
-            adj[root].push_back(child);
-            adj[child].push_back(root);
-            tree2graph(child);
-        } 
-    }
-    
-    
-    int maxDepth;
-    Node* endNode;
-    void dfs(unordered_map<Node*, vector<Node*>>& adj, Node* root, Node* parent, int depth) {
+    int result;
+    int helper(Node* root) {
+        if (!root) return 0;
         
-        if (depth > maxDepth) {
-            maxDepth = depth;
-            endNode = root;
+        int max1 = 0;
+        int max2 = 0;
+        for(auto child: root->children) {
+            int val = helper(child);
+            if (val > max1) {
+                max2 = max1;
+                max1 =val;
+            } else if (val > max2) {
+                max2 = val;
+            }
         }
         
-        for (auto child: adj[root])  {
-            if (child == parent) continue;
-            dfs(adj, child, root, depth+1);
-        }   
-        
+        result = max (result, max1 + max2 + 1);
+        return max (max1, max2) + 1;
     }
-    
     int diameter(Node* root) {
-        
         if (!root) return 0;
-        tree2graph(root);
-        maxDepth = -1;
-        Node* parent = NULL;
-        dfs(adj,root, parent,0);
-        maxDepth = -1;
-        dfs(adj, endNode, parent, 0);
-        return maxDepth;
-        
-        
+        result = 0;
+        helper(root);
+        return result - 1;
     }
 };
 ```
