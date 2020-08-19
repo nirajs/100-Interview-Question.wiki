@@ -83,3 +83,48 @@ public:
 };
 ```
 </details>
+
+
+[**416. Partition Equal Subset Sum**](https://leetcode.com/problems/partition-equal-subset-sum/)  
+
+Observation   
+1.) Use dynammic programming,  DP[i][j] => using elements {0...i} can i make sum j
+2.) Use 2d if backtracking is required to get actual elements in sum
+3.) use 1D DP[W] traverse backward if don't requierd backtracking.
+
+<details>
+<summary> 2D DP solution.
+</summary>
+
+```cpp
+class Solution {
+public:
+    /*
+    Dp[i][j] => using elements {0...i} can i make sum j
+    
+    */
+    bool canPartition(vector<int>& nums) {
+        
+        int totalSum = 0;
+        for (int ele: nums) totalSum += ele;
+        
+        if (totalSum % 2) return 0;
+        vector<vector<bool>> dp(nums.size(), vector<bool>(totalSum + 1,false));
+        
+        for (int i=0; i<nums.size(); i++) dp[i][0] = 1;
+        
+        
+        for (int i=1; i<nums.size(); i++) {
+            
+            for(int j=0; j<=totalSum; j++) {
+                if (j - nums[i] < 0) 
+                dp[i][j] = dp[i-1][j];
+                else
+                dp[i][j]  = dp[i-1][j] || dp[i-1][j-nums[i]];
+            }
+        }
+        return dp[nums.size()-1][totalSum/2];
+    }
+};
+```
+</details>
